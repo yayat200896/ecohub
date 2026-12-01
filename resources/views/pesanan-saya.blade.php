@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Pesanan Saya | EcoHub</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}body{background:#f1f5f9}.navbar{display:flex;justify-content:space-between;padding:14px 40px;background:#0b0b26}.logo{font-size:22px;font-weight:900;color:#f43f5e}.logo span{color:#fff}.navbar ul{list-style:none;display:flex;gap:18px}.navbar a{color:#e2e8f0;text-decoration:none;font-weight:600}.container{max-width:900px;margin:auto;padding:28px 20px}.card{background:#fff;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 6px 18px rgba(0,0,0,.07)}.badge{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}.st-menunggu{background:#fef9c3}.st-proses{background:#dbeafe}.st-kirim{background:#dcfce7}.btn{background:#e11d48;color:#fff;border:none;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer}</style></head><body>
+<nav class="navbar"><div class="logo">🛍️ Eco<span>Hub</span></div><ul><li><a href="/">Home</a></li><li><a href="/checkout">Checkout</a></li><li><a href="/pesanan-saya">Pesanan Saya</a></li></ul></nav>
+<div class="container"><h2>📦 Pesanan</h2><p style="color:#64748b;margin:6px 0 18px">Cek Resi (Barang) atau Barcode (Subscription) di sini</p><div id="list"></div><div style="text-align:center;margin-top:10px"><button class="btn" onclick="location.reload()">🔄 Refresh Status</button></div></div>
+<script>
+let orders=JSON.parse(localStorage.getItem('ecohub_orders')||'[]');
+let el=document.getElementById('list');
+if(!orders.length) el.innerHTML='<div class="card" style="text-align:center">Belum ada pesanan. <a href="/checkout" style="color:#e11d48;font-weight:800">Belanja dulu →</a></div>';
+else el.innerHTML=orders.map(o=>{
+let cls=o.status.includes('Menunggu')?'st-menunggu':o.status.includes('Diproses')?'st-proses':'st-kirim';
+let isiResi = o.jenis==='subscription'
+? `<div style="text-align:center;border:2px dashed #e11d48;border-radius:12px;padding:14px;background:#fff7ed;margin-top:12px"><b>🔁 BARCODE SUBSCRIPTION KAMU</b><br><img src="${o.barcode}" style="width:150px;margin:10px auto;display:block"><small>Scan barcode ini untuk akses langganan kamu. Status: ${o.status}</small><br><b>Rincian:</b> ${o.produk} - Total ${o.total.toLocaleString('id-ID')} - Bayar via ${o.bayar}</div>`
+: `<div style="background:#f8fafc;padding:12px;border-radius:10px;margin-top:12px"><b>🚚 ${o.kurir}</b><br>No. Resi: <b style="color:#e11d48">${o.resi}</b><br><small>${o.resi==='-'?'Admin belum kirim resi. Tunggu admin proses ya!':'Lacak di website '+o.kurir.split(' ')[0]+' dengan no resi di atas.'}</small></div>`;
+return `<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b>${o.id}</b> • ${o.tgl}<br><b>${o.produk}</b> x ${o.qty} • ${o.nama} • ${o.hp}</div><span class="badge ${cls}">${o.status}</span></div><div style="font-size:14px;color:#64748b;margin-top:8px">Total: <b style="color:#0f172a">Rp ${o.total.toLocaleString('id-ID')}</b> • Bayar: ${o.bayar} • Alamat: ${o.alamat}</div>${isiResi}</div>`;
+}).join('');
+</script></body></html>

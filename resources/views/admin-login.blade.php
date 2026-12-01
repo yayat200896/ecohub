@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Login Admin | EcoHub</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}body{background:linear-gradient(135deg,#0b0b26,#be123c);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.box{background:#fff;border-radius:20px;padding:32px;width:100%;max-width:400px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.3)}.logo{font-size:28px;font-weight:900;color:#e11d48}.logo span{color:#0b0b26}input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-top:12px;outline:none}input:focus{border-color:#e11d48}.btn{width:100%;background:#e11d48;color:#fff;border:none;padding:13px;border-radius:12px;font-weight:800;margin-top:16px;cursor:pointer}.btn:hover{background:#0b0b26}.info{background:#fef9c3;padding:10px;border-radius:10px;font-size:12px;margin-top:14px}</style></head><body>
+<div class="box"><div class="logo">🛍️ Eco<span>Hub</span></div><h2 style="margin:10px 0 4px">Login Admin</h2><p style="color:#64748b;font-size:14px">Kelola Pesanan & Notif Keranjang</p>
+<input id="user" placeholder="Username"><input id="pass" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')login()">
+<button class="btn" onclick="login()">Masuk Dashboard →</button>
+<div class="info">🔑 <b>Demo:</b> Username <b>admin</b> | Password <b>admin123</b></div>
+<p style="margin-top:14px"><a href="/" style="color:#e11d48;font-weight:700;text-decoration:none">← Balik ke Web</a></p></div>
+<script>
+function login(){let u=document.getElementById('user').value.trim();let p=document.getElementById('pass').value.trim();if(u==='admin'&&p==='admin123'){localStorage.setItem('ecohub_admin','login');localStorage.setItem('ecohub_admin_nama','Admin EcoHub');localStorage.setItem('ecohub_admin_login_at',new Date().toLocaleString('id-ID'));alert('✅ Selamat datang Admin EcoHub!');window.location.href='/admin-dashboard'}else{alert('❌ Username / Password salah! Coba: admin / admin123')}}
+if(localStorage.getItem('ecohub_admin')==='login')window.location.href='/admin-dashboard';
+</script></body></html>

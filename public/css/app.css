@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif
+}
+
+body {
+    background: #f6f7fb;
+    color: #222;
+    line-height: 1.6
+}
+
+a {
+    text-decoration: none;
+    color: inherit
+}
+
+img {
+    max-width: 100%;
+    display: block
+}
+
+.navbar,
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 40px;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .08)
+}
+
+.navbar .logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 22px
+}
+
+.navbar ul li a {
+    font-weight: 600;
+    color: #333;
+    font-size: 15px
+}
+
+.navbar ul li a:hover {
+    color: #ff0055
+}
+
+.hero {
+    text-align: center;
+    color: #fff;
+    padding: 60px 20px;
+    background: linear-gradient(90deg, #1a1a2e, #e94560)
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 10px
+}
+
+.hero p {
+    opacity: .9;
+    max-width: 600px;
+    margin: 0 auto
+}
+
+.hero-tokopedia {
+    background: linear-gradient(90deg, #5a0a3a, #e41e4a) !important
+}
+
+.hero-mbiz {
+    background: linear-gradient(90deg, #0a3a5a, #0091ff) !important
+}
+
+.hero-marketplace {
+    background: linear-gradient(90deg, #2b1055, #7597de) !important
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px
+}
+
+.grid,
+.product-grid,
+#product-grid,
+#market-grid,
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px
+}
+
+.card,
+.product-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+    display: flex;
+    flex-direction: column
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #eee
+}
+
+.card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1
+}
+
+.card-price,
+.price {
+    color: #ff0055;
+    font-weight: 800;
+    font-size: 18px
+}
+
+.btn {
+    width: 100%;
+    background: #ff0055;
+    color: #fff;
+    border: none;
+    padding: 11px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.btn:hover {
+    background: #d60045
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #111;
+    color: #aaa;
+    margin-top: 40px
+}
+
+@media(max-width:800px) {
+
+    .grid,
+    .product-grid,
+    #market-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 10px
+    }
+}
+
+@media(max-width:500px) {
+
+    .grid,
+    .product-grid,
+    #market-grid {
+        grid-template-columns: 1fr
+    }
+}
